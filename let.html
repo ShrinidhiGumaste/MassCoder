@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      MASSCODER — Full Courses: HTML · CSS · JavaScript · Python · Java ·
+      ReactJS · SQL · MongoDB
+    </title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #f9fafb;
+        --muted: #6b7280;
+        --accent: #06b6d4;
+        --accent-2: #2563eb;
+        --text: #111827;
+        --shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+        --radius: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 28px;
+        gap: 20px;
+        border-bottom: 1px solid #eef2f7;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 40;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: 0.2px;
+      }
+      .navlinks {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .navlinks a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 13px;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+      .navlinks a:hover {
+        color: var(--accent-2);
+        background: #f8fafc;
+      }
+
+      /* LAYOUT WRAP */
+      .wrap {
+        max-width: 1200px;
+        margin: 28px auto;
+        padding: 20px;
+      }
+
+      /* CONTROLS */
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 8px 0 22px;
+        flex-wrap: wrap;
+      }
+      .search {
+        flex: 1;
+        min-width: 240px;
+      }
+      input[type="search"] {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid #e6edf3;
+        background: #fff;
+        font-size: 15px;
+        color: var(--text);
+        outline: none;
+      }
+      .btn {
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(14, 165, 233, 0.12);
+        background: linear-gradient(
+          180deg,
+          var(--accent) 0%,
+          var(--accent-2) 100%
+        );
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid #e6edf3;
+        color: var(--text);
+      }
+
+      /* SECTION */
+      section.topic {
+        margin-top: 28px;
+        padding: 18px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.03);
+      }
+      .topic-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .topic-head h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .topic-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 18px;
+      }
+
+      /* VIDEO GRID (left) */
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid #eef2f7;
+        box-shadow: var(--shadow);
+        transition: transform 0.18s ease, box-shadow 0.18s;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.08);
+      }
+
+      .thumb {
+        position: relative;
+        padding-top: 56%;
+        background: #000;
+        overflow: hidden;
+      }
+      .thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb .play {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(2, 6, 23, 0.08);
+        color: #000;
+      }
+      .meta {
+        padding: 12px 14px 16px;
+      }
+      .meta h3 {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.3;
+      }
+      .meta p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* RESOURCES (right) */
+      .resources {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .resource-card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid #eef2f7;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.03);
+      }
+      .resource-card h4 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .resource-card a {
+        display: block;
+        text-decoration: none;
+        color: var(--text);
+        font-size: 14px;
+        padding: 8px 6px;
+        border-radius: 8px;
+      }
+      .resource-card a:hover {
+        background: #f1fbff;
+        color: var(--accent-2);
+      }
+
+      /* FOOTER */
+      footer {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 28px 0;
+      }
+
+      /* MODAL PLAYER */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.6);
+        z-index: 80;
+        padding: 20px;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .player {
+        width: 100%;
+        max-width: 980px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+      }
+      .player iframe {
+        width: 100%;
+        height: 560px;
+        border: 0;
+        display: block;
+      }
+      .close {
+        position: absolute;
+        right: 22px;
+        top: 18px;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-size: 26px;
+        cursor: pointer;
+      }
+
+      /* SMALL SCREENS */
+      @media (max-width: 1000px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+        .player iframe {
+          height: 420px;
+        }
+      }
+      @media (max-width: 640px) {
+        .navbar {
+          padding: 14px;
+        }
+        .brand h1 {
+          font-size: 18px;
+        }
+        .thumb {
+          padding-top: 56%;
+        }
+        .player iframe {
+          height: 260px;
+        }
+        .resource-card a {
+          font-size: 13px;
+        }
+      }
+
+      /* tiny helper for screen-reader-only labels */
+      .sr-only {
+        position: absolute;
+        left: -10000px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" role="navigation" aria-label="Main">
+      <div class="brand">
+        <svg
+          width="38"
+          height="38"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#06b6d4"></rect>
+          <path d="M7 8h10v2H7zM7 12h10v2H7z" fill="#fff"></path>
+        </svg>
+        <h1>MASSCODER</h1>
+      </div>
+
+      <div class="navlinks" aria-hidden="true">
+        <a href="#html">HTML</a>
+        <a href="#css">CSS</a>
+        <a href="#javascript">JavaScript</a>
+        <a href="#python">Python</a>
+        <a href="#java">Java</a>
+        <a href="#reactjs">ReactJS</a>
+        <a href="#sql">SQL</a>
+        <a href="#mongodb">MongoDB</a>
+        <a href="index.html">Back</a>
+      </div>
+    </nav>
+
+    <main class="wrap" role="main">
+      <div class="controls">
+        <div class="search">
+          <label for="globalSearch" class="sr-only">Search videos</label>
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="Search all videos by title or channel (HTML · CSS · JS · Python · Java · React · SQL · MongoDB)..."
+            aria-label="Search videos" />
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <button
+            id="shuffleBtn"
+            class="btn"
+            title="Shuffle videos within each topic">
+            Shuffle
+          </button>
+          <button
+            id="resetBtn"
+            class="btn secondary"
+            title="Reset to original order">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- HTML SECTION -->
+      <section id="html" class="topic" aria-labelledby="html-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="html-title">🎯 HTML — Full Courses & Resources</h2>
+            <p>
+              Big, comprehensive YouTube courses and the top websites to learn
+              HTML.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="html-videos"></div>
+
+          <aside class="resources" aria-label="HTML resources">
+            <div class="resource-card">
+              <h4>Top HTML Websites</h4>
+              <a
+                href="https://www.w3schools.com/html/"
+                target="_blank"
+                rel="noopener"
+                >W3Schools – HTML Tutorial</a
+              >
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+                target="_blank"
+                rel="noopener"
+                >MDN Web Docs – HTML</a
+              >
+              <a
+                href="https://www.freecodecamp.org/news/html-tutorial-beginners/"
+                target="_blank"
+                rel="noopener"
+                >freeCodeCamp – HTML</a
+              >
+              <a
+                href="https://www.geeksforgeeks.org/html-tutorials/"
+                target="_blank"
+                rel="noopener"
+                >GeeksforGeeks – HTML</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Quick References</h4>
+              <a href="https://html.com/" target="_blank" rel="noopener"
+                >HTML.com</a
+              >
+              <a
+                href="https://www.tutorialspoint.com/html/index.htm"
+                target="_blank"
+                rel="noopener"
+                >TutorialsPoint</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CSS SECTION -->
+      <section id="css" class="topic" aria-labelledby="css-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="css-title">🎨 CSS — Styling & Layouts</h2>
+            <p>
+              Popular courses and sites to master CSS, layouts, and responsive
+              design.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="css-videos"></div>
+
+          <aside class="resources" aria-label="CSS resources">
+            <div class="resource-card">
+              <h4>Top CSS Websites</h4>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                target="_blank"
+                rel="noopener"
+                >MDN Web Docs – CSS</a
+              >
+              <a href="https://css-tricks.com/" target="_blank" rel="noopener"
+                >CSS-Tricks</a
+              >
+              <a
+                href="https://www.freecodecamp.org/news/tag/css/"
+                target="_blank"
+                rel="noopener"
+                >freeCodeCamp – CSS</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Guides & Layouts</h4>
+              <a
+                href="https://gridbyexample.com/"
+                target="_blank"
+                rel="noopener"
+                >Grid by Example</a
+              >
+              <a
+                href="https://flexboxfroggy.com/"
+                target="_blank"
+                rel="noopener"
+                >Flexbox Froggy (practice)</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JavaScript SECTION -->
+      <section id="javascript" class="topic" aria-labelledby="js-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="js-title">🧠 JavaScript — From Basics to Advanced</h2>
+            <p>Courses that take you from beginner JS to building web apps.</p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="js-videos"></div>
+
+          <aside class="resources" aria-label="JavaScript resources">
+            <div class="resource-card">
+              <h4>Top JavaScript Websites</h4>
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+                target="_blank"
+                rel="noopener"
+                >MDN – JavaScript</a
+              >
+              <a href="https://javascript.info/" target="_blank" rel="noopener"
+                >JavaScript.info</a
+              >
+              <a
+                href="https://www.freecodecamp.org/news/tag/javascript/"
+                target="_blank"
+                rel="noopener"
+                >freeCodeCamp – JS</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Learning Playgrounds</h4>
+              <a href="https://codepen.io/" target="_blank" rel="noopener"
+                >CodePen</a
+              >
+              <a href="https://replit.com/" target="_blank" rel="noopener"
+                >Replit</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PYTHON SECTION -->
+      <section id="python" class="topic" aria-labelledby="py-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="py-title">🐍 Python — Full Courses & Tutorials</h2>
+            <p>
+              Beginner-friendly and full-length Python courses with resources.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="py-videos"></div>
+
+          <aside class="resources" aria-label="Python resources">
+            <div class="resource-card">
+              <h4>Top Python Websites</h4>
+              <a
+                href="https://docs.python.org/3/tutorial/"
+                target="_blank"
+                rel="noopener"
+                >Official Python Tutorial</a
+              >
+              <a
+                href="https://www.w3schools.com/python/"
+                target="_blank"
+                rel="noopener"
+                >W3Schools – Python</a
+              >
+              <a href="https://realpython.com/" target="_blank" rel="noopener"
+                >Real Python</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Interactive Practice</h4>
+              <a
+                href="https://www.hackerrank.com/domains/python"
+                target="_blank"
+                rel="noopener"
+                >HackerRank – Python</a
+              >
+              <a
+                href="https://www.kaggle.com/learn/python"
+                target="_blank"
+                rel="noopener"
+                >Kaggle Learn – Python</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- JAVA SECTION -->
+      <section id="java" class="topic" aria-labelledby="java-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="java-title">☕ Java — Core & OOP</h2>
+            <p>
+              Core Java courses that cover basics, OOP, and common interview
+              topics.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="java-videos"></div>
+
+          <aside class="resources" aria-label="Java resources">
+            <div class="resource-card">
+              <h4>Top Java Websites</h4>
+              <a
+                href="https://docs.oracle.com/javase/tutorial/"
+                target="_blank"
+                rel="noopener"
+                >Oracle — Java Tutorials</a
+              >
+              <a
+                href="https://www.geeksforgeeks.org/java/"
+                target="_blank"
+                rel="noopener"
+                >GeeksforGeeks – Java</a
+              >
+              <a
+                href="https://www.javatpoint.com/java-tutorial"
+                target="_blank"
+                rel="noopener"
+                >JavaTpoint – Java</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Practice & Examples</h4>
+              <a
+                href="https://www.hackerrank.com/domains/java"
+                target="_blank"
+                rel="noopener"
+                >HackerRank – Java</a
+              >
+              <a
+                href="https://www.programiz.com/java-programming"
+                target="_blank"
+                rel="noopener"
+                >Programiz – Java</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- REACTJS SECTION -->
+      <section id="reactjs" class="topic" aria-labelledby="react-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="react-title">⚛️ ReactJS — Frontend with Components</h2>
+            <p>
+              Courses that teach React fundamentals, hooks, and building SPAs.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="react-videos"></div>
+
+          <aside class="resources" aria-label="React resources">
+            <div class="resource-card">
+              <h4>Top React Websites</h4>
+              <a
+                href="https://reactjs.org/docs/getting-started.html"
+                target="_blank"
+                rel="noopener"
+                >React Official Docs</a
+              >
+              <a
+                href="https://www.freecodecamp.org/news/tag/react/"
+                target="_blank"
+                rel="noopener"
+                >freeCodeCamp – React</a
+              >
+              <a
+                href="https://reactpatterns.com/"
+                target="_blank"
+                rel="noopener"
+                >React Patterns</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Playgrounds & Tools</h4>
+              <a href="https://codesandbox.io/" target="_blank" rel="noopener"
+                >CodeSandbox</a
+              >
+              <a href="https://stackblitz.com/" target="_blank" rel="noopener"
+                >StackBlitz</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SQL SECTION -->
+      <section id="sql" class="topic" aria-labelledby="sql-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="sql-title">🗄️ SQL — Databases & Queries</h2>
+            <p>
+              Learn SQL fundamentals, joins, aggregation, and real-world
+              queries.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="sql-videos"></div>
+
+          <aside class="resources" aria-label="SQL resources">
+            <div class="resource-card">
+              <h4>Top SQL Websites</h4>
+              <a
+                href="https://www.w3schools.com/sql/"
+                target="_blank"
+                rel="noopener"
+                >W3Schools – SQL</a
+              >
+              <a
+                href="https://www.geeksforgeeks.org/sql-tutorial/"
+                target="_blank"
+                rel="noopener"
+                >GeeksforGeeks – SQL</a
+              >
+              <a
+                href="https://www.sqltutorial.org/"
+                target="_blank"
+                rel="noopener"
+                >SQLTutorial.org</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Practice</h4>
+              <a
+                href="https://www.hackerrank.com/domains/sql"
+                target="_blank"
+                rel="noopener"
+                >HackerRank – SQL</a
+              >
+              <a
+                href="https://mode.com/sql-tutorial/"
+                target="_blank"
+                rel="noopener"
+                >Mode SQL Tutorial</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MONGODB SECTION -->
+      <section id="mongodb" class="topic" aria-labelledby="mongo-title">
+        <div class="topic-head">
+          <div>
+            <h2 id="mongo-title">🍃 MongoDB — NoSQL & Document DB</h2>
+            <p>
+              Learn MongoDB basics, CRUD operations, aggregation, and Atlas.
+            </p>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="video-grid" id="mongo-videos"></div>
+
+          <aside class="resources" aria-label="MongoDB resources">
+            <div class="resource-card">
+              <h4>Top MongoDB Websites</h4>
+              <a
+                href="https://www.mongodb.com/docs/"
+                target="_blank"
+                rel="noopener"
+                >MongoDB Official Docs</a
+              >
+              <a
+                href="https://university.mongodb.com/"
+                target="_blank"
+                rel="noopener"
+                >MongoDB University</a
+              >
+              <a
+                href="https://www.freecodecamp.org/news/tag/mongodb/"
+                target="_blank"
+                rel="noopener"
+                >freeCodeCamp – MongoDB</a
+              >
+            </div>
+
+            <div class="resource-card">
+              <h4>Tutorials & Tools</h4>
+              <a
+                href="https://www.w3schools.com/mongodb/"
+                target="_blank"
+                rel="noopener"
+                >W3Schools – MongoDB</a
+              >
+              <a
+                href="https://studio3t.com/knowledge-base/"
+                target="_blank"
+                rel="noopener"
+                >Studio 3T – Guides</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        Built with HTML, CSS & JavaScript — curated video courses and website
+        links for learners. © MASSCODER
+      </footer>
+    </main>
+
+    <!-- Modal player -->
+    <div id="modal" class="modal" role="dialog" aria-hidden="true">
+      <button id="close" class="close" aria-label="Close player">✕</button>
+      <div class="player" role="document">
+        <iframe
+          id="player"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          title="Video player"></iframe>
+      </div>
+    </div>
+
+    <script>
+      // === VIDEO DATA ===
+      // Add or replace video objects as you like. Each array contains objects { id, title, channel }.
+      const VIDEOS = {
+        html: [
+          {
+            id: "pQN-pnXPaVg",
+            title: "HTML Full Course - Build a Website Tutorial",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "UB1O30fR-EE",
+            title: "HTML Crash Course For Absolute Beginners",
+            channel: "Traversy Media",
+          },
+          {
+            id: "qz0aGYrrlhU",
+            title: "HTML Tutorial for Beginners",
+            channel: "Programming with Mosh",
+          },
+          {
+            id: "DPnqb74Smug",
+            title: "Learn HTML5 - full course with code samples",
+            channel: "freeCodeCamp.org",
+          },
+        ],
+        css: [
+          {
+            id: "yfoY53QXEnI",
+            title: "CSS Crash Course For Absolute Beginners",
+            channel: "Traversy Media",
+          },
+          {
+            id: "1Rs2ND1ryYc",
+            title: "Responsive Web Design Tutorial",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "mU6anWqZJcc",
+            title: "Flexbox Tutorial",
+            channel: "Kevin Powell",
+          },
+          {
+            id: "WvWRfL3nM1I",
+            title: "CSS Grid Tutorial",
+            channel: "Traversy Media",
+          },
+        ],
+        javascript: [
+          {
+            id: "PkZNo7MFNFg",
+            title: "JavaScript Crash Course For Beginners",
+            channel: "Traversy Media",
+          },
+          {
+            id: "upDLs1sn7g4",
+            title: "The Modern JavaScript Tutorial",
+            channel: "The Net Ninja",
+          },
+          {
+            id: "hdI2bqOjy3c",
+            title: "JavaScript Full Course",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "kS2i8k1M4F0",
+            title: "JavaScript Tutorial - Learn JS",
+            channel: "Programming with Mosh",
+          },
+        ],
+        python: [
+          {
+            id: "rfscVS0vtbw",
+            title: "Python for Everybody - Full Course",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "kqtD5dpn9C8",
+            title: "Python Tutorial - Python Full Course for Beginners",
+            channel: "Programming with Mosh",
+          },
+          {
+            id: "N4mEzFDjqtA",
+            title: "Python Crash Course",
+            channel: "Traversy Media",
+          },
+          {
+            id: "xk4_1vDrzzo",
+            title: "Python Tutorial for Beginners",
+            channel: "Corey Schafer",
+          },
+        ],
+        java: [
+          {
+            id: "grEKmhG4V4g",
+            title: "Java Programming - Full Course",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "eIrMbAQSU34",
+            title: "Java Tutorial for Beginners",
+            channel: "Programming with Mosh",
+          },
+          {
+            id: "x1Jb-6kqj7k",
+            title: "Core Java Full Course",
+            channel: "Telusko",
+          },
+          {
+            id: "Hl-zzrqQoSE",
+            title: "Java OOP Concepts Tutorial",
+            channel: "Bro Code",
+          },
+        ],
+        reactjs: [
+          {
+            id: "w7ejDZ8SWv8",
+            title: "React JS Crash Course",
+            channel: "Traversy Media",
+          },
+          {
+            id: "Ke90Tje7VS0",
+            title: "React Tutorial for Beginners",
+            channel: "Programming with Mosh",
+          },
+          {
+            id: "sBws8MSXN7A",
+            title: "React JS Full Course",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "4UZrsTqkcW4",
+            title: "React Hooks Tutorial",
+            channel: "Academind",
+          },
+        ],
+        sql: [
+          {
+            id: "HXV3zeQKqGY",
+            title: "SQL Full Course - Learn SQL in 4 Hours",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "7cGfCkYB6v8",
+            title: "SQL Tutorial - Full Course",
+            channel: "Programming with Mosh",
+          },
+          {
+            id: "9Pzj7Aj25lw",
+            title: "SQL For Data Science",
+            channel: "IBM Technology",
+          },
+          {
+            id: "27on2g4qL0k",
+            title: "Advanced SQL Tutorial",
+            channel: "Corey Schafer",
+          },
+        ],
+        mongodb: [
+          {
+            id: "ofme2o29ngU",
+            title: "MongoDB Crash Course",
+            channel: "Traversy Media",
+          },
+          {
+            id: "vjf774RKrLc",
+            title: "MongoDB Tutorial for Beginners",
+            channel: "Academind",
+          },
+          {
+            id: "pWbMrx5rVBE",
+            title: "MongoDB Full Course",
+            channel: "freeCodeCamp.org",
+          },
+          {
+            id: "k4O5m3y0kF0",
+            title: "MongoDB Basics & CRUD",
+            channel: "Programming with Mosh",
+          },
+        ],
+      };
+
+      // Keep a pristine copy for reset/search
+      const ORIGINAL = JSON.parse(JSON.stringify(VIDEOS));
+
+      // Utilities
+      function makeThumbUrl(id) {
+        return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      }
+      function el(sel) {
+        return document.querySelector(sel);
+      }
+      function elAll(sel) {
+        return Array.from(document.querySelectorAll(sel));
+      }
+
+      // Render functions
+      function renderTopic(topicKey, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        VIDEOS[topicKey].forEach((v) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+          <div class="thumb" tabindex="0" data-id="${
+            v.id
+          }" aria-label="Play ${escapeHtml(v.title)}">
+            <img src="${makeThumbUrl(v.id)}" alt="${escapeHtml(
+            v.title
+          )} thumbnail" loading="lazy"/>
+            <div class="play">▶</div>
+          </div>
+          <div class="meta">
+            <h3>${escapeHtml(v.title)}</h3>
+            <p>${escapeHtml(v.channel)}</p>
+          </div>
+        `;
+          container.appendChild(card);
+
+          const thumb = card.querySelector(".thumb");
+          thumb.addEventListener("click", () => openPlayer(v.id));
+          thumb.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") openPlayer(v.id);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderTopic("html", "html-videos");
+        renderTopic("css", "css-videos");
+        renderTopic("javascript", "js-videos");
+        renderTopic("python", "py-videos");
+        renderTopic("java", "java-videos");
+        renderTopic("reactjs", "react-videos");
+        renderTopic("sql", "sql-videos");
+        renderTopic("mongodb", "mongo-videos");
+      }
+
+      // PLAYER
+      const modal = el("#modal");
+      const player = el("#player");
+      const closeBtn = el("#close");
+
+      function openPlayer(id) {
+        player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closePlayer() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        player.src = "";
+        document.body.style.overflow = "";
+      }
+      closeBtn.addEventListener("click", closePlayer);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePlayer();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePlayer();
+      });
+
+      // SEARCH (global across all topics)
+      const searchInput = el("#globalSearch");
+      searchInput.addEventListener("input", onSearch);
+
+      function onSearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          renderAll();
+          return;
+        }
+        // create filtered arrays without modifying original
+        const filtered = {};
+        for (const key of Object.keys(VIDEOS)) {
+          filtered[key] = ORIGINAL[key].filter((v) =>
+            (v.title + " " + v.channel).toLowerCase().includes(q)
+          );
+        }
+        // temporarily render using filtered data
+        const current = JSON.parse(JSON.stringify(VIDEOS));
+        Object.assign(VIDEOS, filtered);
+        renderAll();
+        Object.assign(VIDEOS, current);
+      }
+
+      // SHUFFLE: shuffle each topic in place and re-render
+      function shuffleAll() {
+        for (const key of Object.keys(VIDEOS)) {
+          shuffleArray(VIDEOS[key]);
+        }
+        renderAll();
+      }
+      function resetAll() {
+        Object.keys(VIDEOS).forEach((k) => {
+          VIDEOS[k] = JSON.parse(JSON.stringify(ORIGINAL[k]));
+        });
+        renderAll();
+        searchInput.value = "";
+      }
+      el("#shuffleBtn").addEventListener("click", () => {
+        shuffleAll();
+        searchInput.value = "";
+      });
+      el("#resetBtn").addEventListener("click", resetAll);
+
+      // Small helpers
+      function shuffleArray(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[m];
+        });
+      }
+
+      // INITIAL RENDER
+      renderAll();
+
+      // Accessibility: focus trap for modal (basic)
+      document.addEventListener(
+        "focus",
+        function (event) {
+          if (
+            modal.classList.contains("open") &&
+            !modal.contains(event.target)
+          ) {
+            closeBtn.focus();
+          }
+        },
+        true
+      );
+    </script>
+  </body>
+</html>

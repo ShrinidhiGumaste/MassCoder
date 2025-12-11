@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MASSCODER - Card Search</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 30px;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar h1 {
+        margin: 0;
+        font-size: 24px;
+        color: #333;
+      }
+
+      /* Right side container for links + search */
+      .navbar-right {
+        display: flex;
+        align-items: center;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+
+      .navbar ul li {
+        margin-left: 20px;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+        transition: color 0.2s;
+      }
+
+      .navbar ul li a:hover {
+        color: #06b6d4;
+      }
+
+      /* Search inside navbar */
+      .navbar .search-input {
+        padding: 6px 12px;
+        font-size: 14px;
+        border-radius: 20px;
+        border: 1.5px solid #ccc;
+        outline: none;
+        margin-left: 20px;
+        width: 180px;
+        transition: width 0.3s ease;
+      }
+
+      .navbar .search-input:focus {
+        width: 250px;
+      }
+
+      /* Cards */
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0px;
+        justify-items: center;
+        padding: 20px 15px;
+        flex-grow: 1;
+      }
+
+      .card {
+        width: 70%;
+        padding: 6px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        font-weight: bold;
+        transition: transform 0.2s ease;
+        text-decoration: none;
+        color: inherit;
+        margin: 10px 0;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        cursor: pointer;
+      }
+
+      .card img {
+        border-radius: 8px;
+        width: 100%;
+        height: auto;
+        margin: 0;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Footer */
+      .footer {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        text-align: center;
+        padding: 20px 15px;
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        margin-top: auto;
+      }
+
+      .footer p {
+        margin: 5px 0;
+        color: #333;
+      }
+
+      .footer a {
+        text-decoration: none;
+        color: #06b6d4;
+        margin: 0 10px;
+        font-weight: bold;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 1200px) {
+        .card-container {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .card-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .navbar .search-input {
+          width: 120px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .navbar-right {
+          flex-direction: column;
+          width: 100%;
+          margin-top: 10px;
+        }
+        .navbar ul {
+          margin: 0 0 10px 0;
+          width: 100%;
+          justify-content: flex-start;
+        }
+        .navbar ul li {
+          margin-left: 0;
+          margin-right: 15px;
+        }
+        .navbar .search-input {
+          width: 100%;
+          margin-left: 0;
+        }
+        .card-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h1>MASSCODER</h1>
+      <div class="navbar-right">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search cards..."
+          onkeyup="filterCards()" />
+      </div>
+    </nav>
+
+    <!-- Cards -->
+    <div class="card-container" id="cardList">
+      <a href="collect.html" class="card"
+        ><h3>HTML</h3>
+        <img
+          src="https://clipartcraft.com/images/html5-logo-html-5-5.png"
+          alt="HTML"
+      /></a>
+      <a href="csss.html" class="card"
+        ><h3>CSS</h3>
+        <img
+          src="https://logospng.org/download/css-3/logo-css-3-2048.png"
+          alt="CSS"
+      /></a>
+      <a href="JAVASCRIPT.html" class="card"
+        ><h3>JAVASCRIPT</h3>
+        <img
+          src="https://static.vecteezy.com/system/resources/previews/027/127/560/non_2x/javascript-logo-javascript-icon-transparent-free-png.png"
+          alt="JavaScript"
+      /></a>
+      <a href="python.html" class="card"
+        ><h3>PYTHON</h3>
+        <img
+          src="https://qavalidation.com/wp-content/uploads/2018/02/python-logo.png"
+          alt="Python"
+      /></a>
+      <a href="java.html" class="card"
+        ><h3>JAVA</h3>
+        <img
+          src="https://freepngimg.com/thumb/java/6-2-java-png-image-thumb.png"
+          alt="Java"
+      /></a>
+      <a href="sql.html" class="card"
+        ><h3>SQL</h3>
+        <img
+          src="https://www.nicepng.com/png/full/207-2073547_sql-server-icon-png-29-transparent-background-database.png"
+          alt="SQL"
+      /></a>
+      <a href="mongo.html" class="card"
+        ><h3>MONGO DB</h3>
+        <img
+          src="https://www.synozon.com/wp-content/uploads/2023/09/New-Project-51-min.png"
+          alt="MongoDB"
+      /></a>
+      <a href="reactjsp.html" class="card"
+        ><h3>REACT JS</h3>
+        <img
+          src="https://freepngdesign.com/content/uploads/images/react-logo-8057.png"
+          alt="React JS"
+      /></a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2025 MASSCODER. All rights reserved.</p>
+      <p>
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> |
+        <a href="#">Contact</a>
+      </p>
+    </footer>
+
+    <script>
+      function filterCards() {
+        const input = document
+          .querySelector(".search-input")
+          .value.toLowerCase();
+        const cards = document.querySelectorAll(".card");
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          card.classList.toggle("hidden", !text.includes(input));
+        });
+      }
+    </script>
+  </body>
+</html>

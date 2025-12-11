@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SQL Full Course — Videos & Websites</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #f9fafb;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --text: #111827;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 22px;
+        color: var(--text);
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 18px 0;
+        flex-wrap: wrap;
+      }
+      .search {
+        flex: 1;
+        min-width: 200px;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        color: var(--text);
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      section {
+        margin-top: 32px;
+      }
+      h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        padding: 12px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e5e7eb;
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      .thumb {
+        position: relative;
+        padding-top: 56.25%;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #000;
+      }
+      .thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.7);
+        padding: 10px;
+        border-radius: 999px;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        color: #000;
+      }
+      .meta {
+        margin-top: 10px;
+      }
+      .meta h3 {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .meta p {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .links a {
+        display: block;
+        background: var(--card);
+        border-radius: 10px;
+        padding: 14px 16px;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+        transition: background 0.2s, transform 0.2s;
+      }
+      .links a:hover {
+        background: #eff6ff;
+        transform: translateY(-3px);
+      }
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 60;
+        padding: 24px;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .player {
+        width: 100%;
+        max-width: 980px;
+      }
+      .player iframe {
+        width: 100%;
+        height: 560px;
+        border: 0;
+        border-radius: 12px;
+      }
+      .close {
+        position: absolute;
+        right: 24px;
+        top: 24px;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      @media (max-width: 640px) {
+        .player iframe {
+          height: 280px;
+        }
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Logo */
+      .navbar h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #333;
+      }
+
+      /* Nav Links */
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+        font-size: 16px;
+        transition: color 0.3s;
+      }
+
+      .navbar ul li a:hover {
+        color: #06b6d4;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .navbar ul {
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <h1>MASSCODER</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="serch.html">Courses</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>SQL Full Course — YouTube Videos & Websites</h1>
+          <p>
+            Curated set of full-course SQL tutorials — click any card to open
+            the player.
+          </p>
+        </div>
+      </header>
+
+      <div class="controls">
+        <div class="search">
+          <input
+            id="query"
+            type="text"
+            placeholder="Search videos by title or channel..." />
+        </div>
+        <div><button id="shuffle">Shuffle</button></div>
+      </div>
+
+      <section>
+        <h2>🎥 YouTube Courses</h2>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>🌐 Top SQL Learning Websites</h2>
+        <div class="grid links">
+          <a href="https://www.w3schools.com/sql/" target="_blank"
+            >W3Schools – SQL Tutorial</a
+          >
+          <a href="https://www.geeksforgeeks.org/sql-tutorial/" target="_blank"
+            >GeeksforGeeks – SQL Tutorials</a
+          >
+          <a href="https://www.tutorialspoint.com/sql/index.htm" target="_blank"
+            >TutorialsPoint – SQL</a
+          >
+          <a href="https://www.codecademy.com/learn/learn-sql" target="_blank"
+            >Codecademy – Learn SQL</a
+          >
+          <a href="https://www.javatpoint.com/sql-tutorial" target="_blank"
+            >JavaTpoint – SQL Tutorial</a
+          >
+          <a href="https://www.programiz.com/sql" target="_blank"
+            >Programiz – SQL</a
+          >
+          <a href="https://learnsql.com/" target="_blank"
+            >LearnSQL – Interactive</a
+          >
+          <a
+            href="https://www.khanacademy.org/computing/computer-programming/sql"
+            target="_blank"
+            >Khan Academy – SQL</a
+          >
+          <a href="https://www.freecodecamp.org/news/tag/sql/" target="_blank"
+            >freeCodeCamp – SQL Articles</a
+          >
+        </div>
+      </section>
+
+      <footer>
+        Built with HTML, CSS & JavaScript — videos embedded from YouTube.
+      </footer>
+    </div>
+
+    <div id="modal" class="modal" role="dialog" aria-hidden="true">
+      <button id="close" class="close">✕</button>
+      <div class="player">
+        <iframe
+          id="player"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <script>
+      const videos = [
+        {
+          id: "HXV3zeQKqGY",
+          title: "SQL Full Course - freeCodeCamp.org",
+          channel: "freeCodeCamp.org",
+        },
+        {
+          id: "7S_tz1z_5bA",
+          title: "SQL Tutorial - Programming with Mosh",
+          channel: "Programming with Mosh",
+        },
+        {
+          id: "9Pzj7Aj25lw",
+          title: "SQL Tutorial for Beginners - Corey Schafer",
+          channel: "Corey Schafer",
+        },
+        {
+          id: "p3qvj9hO_Bo",
+          title: "Learn SQL - The Net Ninja",
+          channel: "The Net Ninja",
+        },
+        {
+          id: "7k8y_WK0Tsg",
+          title: "SQL Tutorial - Telusko",
+          channel: "Telusko",
+        },
+        {
+          id: "Z4OIhdO3aJw",
+          title: "SQL Full Course - Amigoscode",
+          channel: "Amigoscode",
+        },
+        {
+          id: "9Pzj7Aj25lw",
+          title: "Complete SQL Tutorial - Clever Programmer",
+          channel: "Clever Programmer",
+        },
+        {
+          id: "1Ju5_PLDarg",
+          title: "SQL Crash Course - Traversy Media",
+          channel: "Traversy Media",
+        },
+        {
+          id: "Ot1V0Kx8x8k",
+          title: "SQL Tutorial - Simplilearn",
+          channel: "Simplilearn",
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      const modal = document.getElementById("modal");
+      const player = document.getElementById("player");
+      const closeBtn = document.getElementById("close");
+      const query = document.getElementById("query");
+      const shuffleBtn = document.getElementById("shuffle");
+
+      function makeThumbUrl(id) {
+        return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      }
+
+      function render(list) {
+        grid.innerHTML = "";
+        list.forEach((v) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+          <div class="thumb" data-id="${v.id}" tabindex="0">
+            <img src="${makeThumbUrl(v.id)}" alt="${v.title} thumbnail" />
+            <div class="play">▶</div>
+          </div>
+          <div class="meta">
+            <h3>${v.title}</h3>
+            <p>${v.channel}</p>
+          </div>
+        `;
+          grid.appendChild(card);
+
+          const thumb = card.querySelector(".thumb");
+          thumb.addEventListener("click", () => openPlayer(v.id));
+          thumb.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") openPlayer(v.id);
+          });
+        });
+      }
+
+      function openPlayer(id) {
+        player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closePlayer() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        player.src = "";
+      }
+
+      closeBtn.addEventListener("click", closePlayer);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePlayer();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePlayer();
+      });
+
+      query.addEventListener("input", () => {
+        const q = query.value.trim().toLowerCase();
+        const filtered = videos.filter((v) =>
+          (v.title + v.channel).toLowerCase().includes(q)
+        );
+        render(filtered);
+      });
+
+      shuffleBtn.addEventListener("click", () => {
+        const arr = [...videos];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        render(arr);
+      });
+
+      render(videos);
+    </script>
+  </body>
+</html>
